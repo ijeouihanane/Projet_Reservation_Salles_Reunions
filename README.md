@@ -38,6 +38,31 @@ Développée en **juillet 2024** avec **ASP.NET Core MVC 6**, **Entity Framework
 
 ---
 
+
+
+## Captures d’écran
+
+<div align="center">
+
+### Page de connexion
+<img src="screenshots/LoginPage.png" alt="Page de connexion" width="800"/>
+
+### Inscription
+<img src="screenshots/SignUpPage.png" alt="Page d'inscription" width="800"/>
+
+### Liste des utilisateurs
+<img src="screenshots/ListOfUsersPage.png" alt="Liste des utilisateurs" width="800"/>
+
+### Liste des réservations
+<img src="screenshots/ListOfReservationPage.png" alt="Liste des réservations" width="800"/>
+
+### Modifier un utilisateur
+<img src="screenshots/UpdateUserForm.png" alt="Formulaire de modification utilisateur" width="800"/>
+
+### Modifier une réservation
+<img src="screenshots/UpdateReservationForm.png" alt="Formulaire de modification réservation" width="800"/>
+
+</div>
 ## Installation & Lancement
 
 ```bash
