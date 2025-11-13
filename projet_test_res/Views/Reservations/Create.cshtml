@@ -1,0 +1,214 @@
+﻿@model projet_test_res.Models.Reservation
+
+@{
+    ViewData["Title"] = "Create Reservation";
+    var today = DateTime.Today.ToString("yyyy-MM-dd");
+}
+
+<!-- Section: Design Block -->
+<section class="background-radial-gradient overflow-hidden">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Open Sans", sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            width: 100%;
+            background: url('https://www.concept-bureau.fr/img/cms/blog/salle-de-reunion.jpg') center/cover no-repeat;
+            background-attachment: fixed;
+        }
+
+        .background-radial-gradient {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .text-overlay {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .custom-checkbox {
+            display: flex;
+            flex-direction: column; /* Stack checkboxes vertically */
+        }
+
+        .form-check {
+            margin-bottom: 10px; /* Space between checkboxes */
+        }
+
+        .form-check-input {
+            margin-right: 10px; /* Space between checkbox and label */
+        }
+    </style>
+
+
+    <div class="container px-4 py-5 px-md-5 text-center text-lg-start my-5">
+        <div class="row gx-lg-5 align-items-center mb-5">
+            <div class="col-lg-6 mb-5 mb-lg-0 text-overlay" style="z-index: 10">
+                <h1 class="my-5 display-5 fw-bold ls-tight" style="color: hsl(218, 81%, 95%)">
+                    Optimisez vos Réunions <br />
+                    <span style="color: hsl(218, 81%, 75%)">avec notre application de réservation</span>
+                </h1>
+                <p class="mb-4 opacity-70" style="color: hsl(218, 81%, 85%)">
+                    Simplifiez la gestion de vos salles de réunion grâce à notre application.
+                    Réservez facilement, évitez les conflits et bénéficiez d'une vue claire de la disponibilité des salles.
+                    Idéal pour améliorer l'efficacité et la coordination au sein de Munisys.
+                </p>
+            </div>
+
+            <div class="col-lg-6 mb-5 mb-lg-0 position-relative">
+                <div class="form-container">
+                    <div class="card-body px-4 py-5 px-md-5">
+                        <form asp-action="Create">
+                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                            <div class="form-group">
+                                <label asp-for="ResponsableReservation" class="control-label">Responsable Réservation</label>
+                                <input asp-for="ResponsableReservation" class="form-control" placeholder="Saisir le nom complet" />
+                                <span asp-validation-for="ResponsableReservation" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="Site" class="control-label">Site</label>
+                                <select asp-for="Site" id="siteSelect" class="form-control">
+                                    <option value="">Sélectionner un site</option>
+                                    <option value="Casa">Casa</option>
+                                    <option value="Rabat">Rabat</option>
+                                </select>
+                                <span asp-validation-for="Site" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="Salle" class="control-label">Salle</label>
+                                <select asp-for="Salle" id="salleSelect" class="form-control">
+                                    <option value="">Sélectionner une salle</option>
+                                </select>
+                                <span asp-validation-for="Salle" class="text-danger"></span>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label asp-for="DateDebut" class="control-label">Date de début</label>
+                                    <input asp-for="DateDebut" type="datetime-local" class="form-control" min="@today" value="@Model.DateDebut.ToString("yyyy-MM-ddTHH:mm")" />
+                                    <span asp-validation-for="DateDebut" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <label asp-for="DateFin" class="control-label">Date de fin</label>
+                                    <input asp-for="DateFin" type="datetime-local" class="form-control" min="@today" value="@Model.DateFin.ToString("yyyy-MM-ddTHH:mm")" />
+                                    <span asp-validation-for="DateFin" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="TypeDeReunion" class="control-label">Type de Réunion</label>
+                                <select asp-for="TypeDeReunion" class="form-control">
+                                    <option value="">Sélectionner le type de réunion</option>
+                                    <option value="Interne">Interne</option>
+                                    <option value="Externe">Externe</option>
+                                </select>
+                                <span asp-validation-for="TypeDeReunion" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label">Équipement</label>
+                                <div class="custom-checkbox">
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" id="equipement1" name="Equipement" value="Projecteur">
+                                        <label class="form-check-label" for="equipement1">Projecteur</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" id="equipement2" name="Equipement" value="Tableau interactif">
+                                        <label class="form-check-label" for="equipement2">Tableau interactif</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" id="equipement3" name="Equipement" value="Système de visioconférence">
+                                        <label class="form-check-label" for="equipement3">Système de visioconférence</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" id="equipement4" name="Equipement" value="Ordinateur de conférence">
+                                        <label class="form-check-label" for="equipement4">Ordinateur de conférence</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" id="equipement5" name="Equipement" value="Bloc-notes">
+                                        <label class="form-check-label" for="equipement5">Bloc-notes</label>
+                                    </div>
+                                </div>
+                                <span asp-validation-for="Equipement" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="Description" class="control-label">Description</label>
+                                <textarea asp-for="Description" class="form-control" rows="3" placeholder="Entrez la description"></textarea>
+                                <span asp-validation-for="Description" class="text-danger"></span>
+                            </div>
+
+                            <div class="btn-group">
+                                <button type="submit" class="btn btn-primary">
+                                    Réserver
+                                </button>
+                                <a asp-action="Index" class="btn btn-secondary">
+                                    Annuler
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        document.getElementById('siteSelect').addEventListener('change', function () {
+            var salleSelect = document.getElementById('salleSelect');
+            salleSelect.innerHTML = ''; // Clear previous options
+
+            var site = this.value;
+            var salles = [];
+
+            if (site === 'Casa') {
+                salles = ['Salle A', 'Salle B', 'Salle C', 'Salle D', 'Salle E', 'Salle F', 'Salle G'];
+            } else if (site === 'Rabat') {
+                salles = ['Salle H', 'Salle I', 'Salle J'];
+            }
+
+            salles.forEach(function (salle) {
+                var option = document.createElement('option');
+                option.value = salle;
+                option.text = salle;
+                salleSelect.appendChild(option);
+            });
+        });
+    </script>
+}

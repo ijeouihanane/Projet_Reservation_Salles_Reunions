@@ -1,0 +1,114 @@
+﻿@model projet_test_res.Models.User
+
+@{
+    ViewData["Title"] = "Edit User";
+}
+
+<!-- Section: Design Block -->
+<section class="background-radial-gradient overflow-hidden">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Open Sans", sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            width: 100%;
+            background: url('https://www.concept-bureau.fr/img/cms/blog/salle-de-reunion.jpg') center/cover no-repeat;
+            background-attachment: fixed;
+        }
+
+        .background-radial-gradient {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .text-overlay {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+    </style>
+
+    <div class="container px-4 py-5 px-md-5 text-center text-lg-start my-5">
+        <div class="row gx-lg-5 align-items-center mb-5">
+            <div class="col-lg-6 mb-5 mb-lg-0 text-overlay" style="z-index: 10">
+                <h1 class="my-5 display-5 fw-bold ls-tight" style="color: hsl(218, 81%, 95%)">
+                    Modifier l'utilisateur <br />
+                    <span style="color: hsl(218, 81%, 75%)">avec notre application</span>
+                </h1>
+                <p class="mb-4 opacity-70" style="color: hsl(218, 81%, 85%)">
+                    Mettez à jour les détails de l'utilisateur pour une meilleure gestion et coordination.
+                </p>
+            </div>
+
+            <div class="col-lg-6 mb-5 mb-lg-0 position-relative">
+                <div class="form-container">
+                    <div class="card-body px-4 py-5 px-md-5">
+                        <form asp-action="Edit">
+                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                            <input type="hidden" asp-for="Id" />
+
+                            <div class="form-group">
+                                <label asp-for="Email" class="control-label">Email</label>
+                                <input asp-for="Email" class="form-control" placeholder="Saisir l'email" />
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="Nom" class="control-label">Nom</label>
+                                <input asp-for="Nom" class="form-control" placeholder="Saisir le nom" />
+                                <span asp-validation-for="Nom" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="Prenom" class="control-label">Prénom</label>
+                                <input asp-for="Prenom" class="form-control" placeholder="Saisir le prénom" />
+                                <span asp-validation-for="Prenom" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="Fonction" class="control-label">Fonction</label>
+                                <input asp-for="Fonction" class="form-control" placeholder="Saisir la fonction" />
+                                <span asp-validation-for="Fonction" class="text-danger"></span>
+                            </div>
+
+                            <div class="btn-group">
+                                <button type="submit" class="btn btn-primary">
+                                    Sauvegarder
+                                </button>
+                                <a asp-action="Index" class="btn btn-secondary">
+                                    Annuler
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

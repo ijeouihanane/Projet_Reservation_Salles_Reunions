@@ -1,0 +1,205 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<section class="background-radial-gradient overflow-hidden">
+    <section class="background-radial-gradient overflow-hidden">
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: "Open Sans", sans-serif;
+            }
+
+            body {
+                height: 100vh;
+                width: 100%;
+                background: url('/Images/Login.jpg') center/cover no-repeat;
+                background-attachment: fixed;
+            }
+
+            .background-radial-gradient {
+                position: relative;
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .form-container {
+                background: rgba(255, 255, 255, 0.9);
+                padding: 30px;
+                border-radius: 10px;
+                box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+                max-width: 500px;
+                margin: auto;
+                text-align: center;
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+
+                .form-container:hover {
+                    transform: scale(1.02);
+                    box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+                }
+
+            .form-floating {
+                margin-bottom: 1.5rem;
+            }
+
+            .form-control {
+                width: 100%;
+                padding: 10px;
+                border: 1px solid #ccc;
+                border-radius: 5px;
+                font-size: 1rem;
+                transition: border-color 0.3s ease;
+            }
+
+                .form-control:focus {
+                    border-color: #1877f2;
+                    box-shadow: 0 0 5px rgba(24, 119, 242, 0.3);
+                }
+
+            .btn-primary {
+                background-color: #24658e;
+                border: none;
+                color: white;
+                font-size: 1.2rem;
+                padding: 0.75rem;
+                border-radius: 5px;
+                transition: background-color 0.3s ease, transform 0.3s ease;
+            }
+
+                .btn-primary:hover {
+                    background-color: #1c5370;
+                    transform: scale(1.05);
+                }
+
+            .text-danger {
+                color: #e74c3c;
+            }
+
+            .text-overlay {
+                position: relative;
+                z-index: 10;
+                color: white;
+            }
+
+                .text-overlay::before {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background-color: rgba(0, 0, 0, 0.5);
+                    z-index: -1;
+                    border-radius: 10px;
+                }
+
+            /* Ajoutez ici votre style personnalisé pour le titre */
+            .signup-title {
+                color: #24658e; /* Couleur du texte */
+                font-family: 'Arial', sans-serif; /* Changer la police */
+                font-size: 2rem; /* Taille de la police */
+                font-weight: bold; /* Épaisseur de la police */
+                text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5); /* Ombre du texte */
+            }
+
+            .text-blue {
+                color: hsl(218, 81%, 75%);
+            }
+        </style>
+
+        <div class="container px-4 py-5 px-md-5 text-center text-lg-start my-5">
+            <div class="row gx-lg-5 align-items-center mb-5">
+                <div class="col-lg-6 mb-5 mb-lg-0 text-overlay" style="z-index: 10">
+                    <h1 class="my-5 display-5 fw-bold ls-tight text-light">
+                        Créez un nouveau compte  <br />
+                        <span class="text-blue">Rejoignez-nous !</span>
+                    </h1>
+                    <p class="mb-4 opacity-70 text-light">
+                        Simplifiez la gestion de votre accès avec notre application.
+                        Inscrivez-vous facilement et accédez à toutes vos ressources.
+                    </p>
+                </div>
+
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <div class="form-container shadow-lg">
+                        <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                            <h2 class="signup-title text-center mb-4">S'inscrire</h2> <!-- Ajoutez la classe ici -->
+                            <hr />
+                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-floating mb-3">
+                                        <input asp-for="Input.Nom" class="form-control" aria-required="true" placeholder="First Name" />
+                                        <label asp-for="Input.Nom">Prénom</label>
+                                        <span asp-validation-for="Input.Nom" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating mb-3">
+                                        <input asp-for="Input.Prenom" class="form-control" aria-required="true" placeholder="Last Name" />
+                                        <label asp-for="Input.Prenom">Nom</label>
+                                        <span asp-validation-for="Input.Prenom" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-floating mb-3">
+                                        <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="Email" />
+                                        <label asp-for="Input.Email">Email</label>
+                                        <span asp-validation-for="Input.Email" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating mb-3">
+                                        <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="Password" />
+                                        <label asp-for="Input.Password">Mot de passe</label>
+                                        <span asp-validation-for="Input.Password" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-floating mb-3">
+                                        <input asp-for="Input.ConfirmPassword" class="form-control w-100" autocomplete="new-password" aria-required="true" placeholder="Confirmer le mot de passe" />
+                                        <label asp-for="Input.ConfirmPassword">Confirmer mot de passe</label>
+                                        <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+                                    </div>
+
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating mb-3">
+                                        <input asp-for="Input.Fonction" class="form-control" aria-required="true" placeholder="Fonction" />
+                                        <label asp-for="Input.Fonction">Fonction</label>
+                                        <span asp-validation-for="Input.Fonction" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button id="registerSubmit" type="submit" class="btn-primary w-100 btn btn-lg">S'inscrire</button>
+
+                            <div class="mt-3">
+                                <p>Vous avez déjà un compte ? <a href="/Identity/Account/Login" class="btn-link">Se connecter</a></p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

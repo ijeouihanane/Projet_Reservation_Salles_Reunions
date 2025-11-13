@@ -1,0 +1,12 @@
+﻿namespace projet_test_res.Models
+{
+    public class RegisterViewModel
+    {
+        public string Email { get; set; }
+        public string Password { get; set; }
+        public string ConfirmPassword { get; set; }
+        public string Nom { get; set; }
+        public string Prenom { get; set; }
+        public string Fonction { get; set; }
+    }
+}

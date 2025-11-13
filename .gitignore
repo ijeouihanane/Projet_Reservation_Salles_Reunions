@@ -1,0 +1,15 @@
+# Visual Studio 6
+Debug/
+Release/
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.pch
+*.ncb
+*.opt
+*.aps
+*.plg
+*.suo
+*.user
+.vs/

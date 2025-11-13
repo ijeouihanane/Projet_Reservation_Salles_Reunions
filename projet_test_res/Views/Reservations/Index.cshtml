@@ -1,0 +1,203 @@
+﻿@model IEnumerable<projet_test_res.Models.Reservation>
+
+@{
+    ViewData["Title"] = "Liste des Réservations";
+}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <!-- Inclure Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        /* Style pour la première ligne (en-tête) */
+        thead {
+            background-color: #24658E;
+            color: white;
+        }
+
+        /* Style pour les lignes impaires du tableau */
+        tbody tr:nth-of-type(odd) {
+            background-color: #8E2566;
+            color: white;
+        }
+
+        /* Style pour les lignes paires du tableau */
+        tbody tr:nth-of-type(even) {
+            background-color: white;
+            color: black;
+        }
+
+        /* Style du titre de la page */
+        .table-title {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            color: #24658E;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: 2px;
+        }
+
+        /* Style des icônes d'actions */
+        .btn-icon {
+            font-size: 1.2em; /* Taille réduite des icônes */
+            padding: 5px; /* Ajustement du padding */
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Icône de modification */
+        .btn-edit {
+            color: #17a2b8;
+        }
+
+            .btn-edit:hover {
+                background-color: #17a2b8;
+                color: white;
+            }
+
+        /* Icône de suppression */
+        .btn-delete {
+            color: #dc3545;
+        }
+
+            .btn-delete:hover {
+                background-color: #dc3545;
+                color: white;
+            }
+
+        /* Style du bouton d'ajout de réservation */
+        .btn-add-reservation {
+            font-size: 1.2em;
+            background-color: #24658E; /* Couleur du bouton */
+            color: white;
+            transition: background-color 0.3s ease;
+        }
+
+            .btn-add-reservation:hover {
+                background-color: #1c4e6f; /* Couleur au survol */
+            }
+
+        /* Centrage des actions */
+        .actions-cell {
+            text-align: center;
+            width: 150px; /* Largeur fixe pour la colonne d'actions */
+        }
+
+        /* Assurer une taille uniforme pour toutes les cellules */
+        td {
+            height: 60px; /* Hauteur fixe pour les cellules */
+            vertical-align: middle; /* Centre le contenu verticalement */
+        }
+
+        /* Style pour afficher date et heure l'une sous l'autre */
+        .date-time {
+            text-align: center;
+            line-height: 1.2; /* Espacement entre la date et l'heure */
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-4">
+        <h1 class="table-title">Liste des Réservations</h1>
+
+        <div class="text-center mb-4">
+            <a class="btn btn-add-reservation" asp-action="Create">
+                <i class="fas fa-plus"></i> Ajouter une nouvelle réservation
+            </a>
+        </div>
+
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Responsable</th>
+                    <th>Site</th>
+                    <th>Salle</th>
+                    <th>Date et Heure de début</th> <!-- Colonne combinée -->
+                    <th>Date et Heure de fin</th> <!-- Colonne combinée -->
+                    <th>Type de réunion</th>
+                    <th>Description</th>
+                    <th>Équipement</th>
+                    <th>Actions</th> <!-- Colonne d'actions élargie -->
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.ResponsableReservation</td>
+                        <td>@item.Site</td>
+                        <td>@item.Salle</td>
+                        <td class="date-time">
+                            @item.DateDebut.ToString("dd/MM/yyyy")<br /> <!-- Date de début -->
+                            @item.DateDebut.ToString("HH:mm") <!-- Heure de début -->
+                        </td>
+                        <td class="date-time">
+                            @item.DateFin.ToString("dd/MM/yyyy")<br /> <!-- Date de fin -->
+                            @item.DateFin.ToString("HH:mm") <!-- Heure de fin -->
+                        </td>
+                        <td>@item.TypeDeReunion</td>
+                        <td>@item.Description</td>
+                        <td>@item.Equipement</td>
+                        <td class="actions-cell">
+                            <!-- Icône de modification -->
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn-icon btn-edit">
+                                <i class="fas fa-pen"></i>
+                            </a>
+                            |
+                            <!-- Icône de suppression avec ouverture du modal -->
+                            <a href="javascript:;" class="btn-icon btn-delete" data-toggle="modal" data-target="#deleteModal" data-id="@item.Id">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Modal pour la confirmation de suppression -->
+    <div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" aria-labelledby="deleteModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="deleteModalLabel">Confirmation de suppression</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    Êtes-vous sûr de vouloir supprimer cette réservation ?
+                </div>
+                <div class="modal-footer">
+                    <form id="deleteForm" method="post" asp-action="Delete">
+                        <input type="hidden" id="reservationId" name="id" value="" />
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>
+                        <button type="submit" class="btn btn-danger">Supprimer</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Script pour ouvrir le modal avec l'ID de la réservation
+        $('#deleteModal').on('show.bs.modal', function (event) {
+            var button = $(event.relatedTarget); // Bouton qui a déclenché l'événement
+            var id = button.data('id'); // Extraction de l'ID de la réservation
+            var modal = $(this);
+            modal.find('#reservationId').val(id); // Mise à jour de l'ID dans le formulaire
+        });
+    </script>
+</body>
+</html>

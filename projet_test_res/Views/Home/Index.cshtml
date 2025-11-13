@@ -1,0 +1,263 @@
+﻿@model IEnumerable<projet_test_res.Models.Reservation>
+
+@{
+    ViewData["Title"] = "Home Page";
+
+    // Fonction pour obtenir la description de la salle
+    Func<string, string> GetSalleDescription = salle =>
+    {
+        var descriptions = new Dictionary<string, string>
+                                {
+           { "Salle A", "Grande salle moderne pour des réunions avec de nombreuses personnes." },
+            { "Salle B", "Espace lumineux, idéale pour les petites réunions d'équipe." },
+            { "Salle C", "Salle ronde, parfaite pour des discussions en petit comité" },
+            { "Salle D", "Salle rectangulaire équipée pour des réunions collaboratives." },
+            { "Salle E", "Petite salle circulaire idéale pour des échanges en groupe restreint." },
+            { "Salle F", "Salle compacte et conviviale pour des discussions en petit groupe." },
+            { "Salle G", "Salle ronde suggérant un espace adapté pour des discussions en groupe" },
+            { "Salle H", "Moderne et équipée de toutes les commodités." },
+            { "Salle I", "adaptée aux réunions collaboratives avec une grande table." },
+            { "Salle J", "Une salle spacieuse pour accueillir des réunions plus importantes." }
+                                };
+        return descriptions.ContainsKey(salle) ? descriptions[salle] : "Salle de réunion.";
+    };
+}
+
+<!-- Carousel -->
+<div id="carouselExampleIndicators" class="carousel slide mb-4" data-ride="carousel">
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="~/images/image1.jpg" class="d-block w-100">
+            <div class="carousel-caption d-none d-md-block">
+                <div class="text-center mb-4 text-container">
+                    <h1 class="display-4">Room Reservation</h1>
+                    <p class="lead">Réservez vos espaces de réunion en toute simplicité dans MeetNest!</p>
+                    <p> Room Reservation offre une solution pratique et flexible pour organiser vos rencontres professionnelles. Elle vous permet de gérer vos réservations de salles de réunion rapidement et efficacement. Grâce à une interface intuitive et conviviale, consultez la disponibilité des salles, choisissez l'espace qui répond à vos besoins, et finalisez votre réservation en quelques clics.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Suppression des contrôles de navigation -->
+    <!-- <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="sr-only">Previous</span>
+    </a>
+    <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="sr-only">Next</span>
+    </a> -->
+    <!-- Suppression des indicateurs -->
+    <!-- <ol class="carousel-indicators">
+        <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+    </ol> -->
+</div>
+
+<!-- Room Cards -->
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Nos Salles - Site de Casa</h2>
+    <div class="row">
+        @foreach (var salle in new[] { "Salle A", "Salle B", "Salle C", "Salle D", "Salle E", "Salle F", "Salle G" })
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm border-light">
+                    <img src="~/images/@($"{salle}.jpg")" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">@salle</h5>
+                        <p class="card-text">@GetSalleDescription(salle)</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Nos Salles - Site de Rabat</h2>
+    <div class="row">
+        @foreach (var salle in new[] { "Salle H", "Salle I", "Salle J" })
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm border-light">
+                    <img src="~/images/@($"{salle}.jpg")" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">@salle</h5>
+                        <p class="card-text">@GetSalleDescription(salle)</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Calendar -->
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Calendrier de Réservation</h2>
+    <div id="calendar"></div>
+</div>
+
+<!-- Add Bootstrap CSS and JS -->
+<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+<!-- FullCalendar CSS and JS -->
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var calendarEl = document.getElementById('calendar');
+
+        // Définir les couleurs
+        const colors = ['#24658E', '#8E2566'];
+
+        var calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'dayGridMonth',
+            events: '/api/Calendar/reservations', // API pour récupérer les événements
+
+            dateClick: function (info) {
+                let today = new Date();
+                let clickedDate = new Date(info.dateStr);
+
+                if (clickedDate < today) {
+                    return; // Ne rien faire si la date est antérieure
+                }
+
+                let url = `@Url.Action("Create", "Reservations")?selectedDateDebut=${info.dateStr}&selectedDateFin=${info.dateStr}`;
+                window.location.href = url;
+            },
+
+            eventContent: function (arg) {
+                let startTime = arg.event.start.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                let endTime = arg.event.end ? arg.event.end.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
+
+                let responsable = arg.event.extendedProps.responsable || 'N/A';
+
+                return { html: `${startTime}-${endTime} : ${responsable}` };
+            },
+
+            eventMouseEnter: function (info) {
+                var tooltip = document.createElement('div');
+                tooltip.className = 'tooltip-event';
+
+                // Vérifier si l'utilisateur est le propriétaire de la réservation
+                if (info.event.extendedProps.isOwner) {
+                    tooltip.innerHTML = `
+                                <strong>Responsable :</strong> ${info.event.extendedProps.responsable || 'N/A'} <br>
+                                <strong>Site :</strong> ${info.event.extendedProps.site || 'N/A'} <br>
+                                <strong>Salle :</strong> ${info.event.extendedProps.salle || 'N/A'} <br>
+                                <strong>Début :</strong> ${info.event.start.toLocaleString()} <br>
+                                <strong>Fin :</strong> ${info.event.end ? info.event.end.toLocaleString() : 'N/A'} <br>
+                                <strong>Description :</strong> ${info.event.extendedProps.description || 'N/A'} <br>
+                                <strong>Équipement :</strong> ${info.event.extendedProps.equipement || 'N/A'}
+                            `;
+                } else {
+                    tooltip.innerHTML = `
+                                <strong>Site :</strong> ${info.event.extendedProps.site || 'N/A'} <br>
+                                <strong>Salle :</strong> ${info.event.extendedProps.salle || 'N/A'}
+                            `;
+                }
+
+                document.body.appendChild(tooltip);
+
+                tooltip.style.position = 'absolute';
+                tooltip.style.left = (info.jsEvent.pageX + 10) + 'px';
+                tooltip.style.top = (info.jsEvent.pageY + 10) + 'px';
+
+                info.el.addEventListener('mouseleave', function () {
+                    tooltip.remove();
+                });
+            },
+
+            eventDidMount: function (info) {
+                let randomColor = colors[Math.floor(Math.random() * colors.length)];
+                info.el.style.backgroundColor = randomColor;
+                info.el.style.borderColor = randomColor;
+                info.el.style.color = 'white';
+
+                let date = info.event.start;
+                if (date.getDay() === 6 || date.getDay() === 0) {
+                    info.el.style.backgroundColor = '#24658E';
+                    info.el.style.borderColor = '#24658E';
+                }
+            }
+        });
+
+        calendar.render();
+    });
+</script>
+
+<style>
+    /* Styles du carousel */
+    .carousel-caption {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: #fff;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        width: 80%;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+        .carousel-caption .display-4 {
+            font-weight: bold;
+        }
+
+        .carousel-caption .lead {
+            font-size: 1.5rem;
+        }
+
+        .carousel-caption p {
+            font-size: 1rem;
+        }
+
+    /* Styles spécifiques pour la première photo du carousel */
+    .carousel-item:first-child.active .carousel-caption {
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+        background: rgba(0, 0, 0, 0.5);
+    }
+
+    /* Styles pour les cartes des salles */
+    .card {
+        border: 1px solid #ddd;
+        border-radius: 0.25rem;
+    }
+
+    .card-img-top {
+        border-top-left-radius: 0.25rem;
+        border-top-right-radius: 0.25rem;
+    }
+
+    .card-body {
+        padding: 1.25rem;
+    }
+
+    /* CSS pour gérer le titre des événements */
+    .fc-event {
+        white-space: normal;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+        word-wrap: break-word;
+    }
+
+    .tooltip-event {
+        background-color: #fff;
+        border: 1px solid #ccc;
+        padding: 10px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+        pointer-events: none;
+        font-size: 12px;
+        max-width: 200px;
+        word-wrap: break-word;
+    }
+
+</style>
+

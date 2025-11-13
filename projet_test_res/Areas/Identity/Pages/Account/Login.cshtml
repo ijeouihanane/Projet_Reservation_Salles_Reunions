@@ -1,0 +1,162 @@
+﻿@page
+@model LoginModel
+@{
+    ViewData["Title"] = "Log in";
+}
+
+<section class="background-radial-gradient overflow-hidden">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Open Sans", sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            width: 100%;
+            background: url('/Images/Login.jpg') center/cover no-repeat;
+             background-attachment: fixed;
+        }
+
+        .background-radial-gradient {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .text-overlay {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            color: hsl(218, 81%, 95%);
+            margin-bottom: 20px;
+            max-width: 50%;
+            text-align: center;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            max-width: 400px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background-color: #24658E;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #1c5370;
+        }
+
+        .text-light {
+            color: hsl(218, 81%, 95%);
+        }
+
+        .text-accent {
+            color: hsl(218, 81%, 75%);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .forgot-pass-link {
+            display: block;
+            margin-top: 10px;
+            color: #24658E;
+            text-decoration: none;
+        }
+
+        .forgot-pass-link:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+
+    <div class="container px-4 py-5 px-md-5 text-center text-lg-start my-5">
+        <div class="row gx-lg-5 align-items-center mb-5">
+            <div class="col-lg-6 mb-5 mb-lg-0 text-overlay" style="z-index: 10">
+                <h1 class="my-5 display-5 fw-bold ls-tight text-light">
+                   Bienvenue de nouveau! <br />
+                    <span class="text-accent">Connectez-vous à votre compte</span>
+                </h1>
+                <p class="mb-4 opacity-70 text-light">
+                    Simplifiez la gestion de votre accès avec notre application.
+                    Connectez-vous facilement et accédez à toutes vos ressources.
+                </p>
+            </div>
+
+            <div class="col-lg-6 mb-5 mb-lg-0 position-relative">
+                <div class="form-container">
+                    <div class="card-body px-4 py-5 px-md-5">
+                        <form id="account" method="post">
+                            <div class="form-group">
+                                <label asp-for="Input.Email" class="control-label">Email</label>
+                                <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" />
+                                <span asp-validation-for="Input.Email" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="Input.Password" class="control-label">Mot de passe</label>
+                                <input asp-for="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" />
+                                <span asp-validation-for="Input.Password" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-check d-flex justify-content-center mb-4">
+                                <input class="form-check-input me-2" asp-for="Input.RememberMe" />
+                                <label asp-for="Input.RememberMe">Se souvenir de moi</label>
+                            </div>
+
+                            <button id="login-submit" type="submit" class="btn btn-block mb-4">Se connecter</button>
+
+                            <div class="text-center">
+                                <p><a asp-page="./ForgotPassword" class="forgot-pass-link">Mot de passe oublié</a></p>
+                                <p><a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl" class="forgot-pass-link">S'inscrire</a></p>
+                                
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
